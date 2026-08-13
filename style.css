@@ -1,0 +1,368 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffd6e7, #ffeaf3, #fff5f9);
+    color: #4a2635;
+    overflow-x: hidden;
+}
+
+/* Every screen */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.screen.active {
+    display: flex;
+}
+
+
+/* ---------------- START SCREEN ---------------- */
+
+#start-screen {
+    text-align: center;
+    flex-direction: column;
+}
+
+.hearts {
+    font-size: 28px;
+    letter-spacing: 10px;
+    margin-bottom: 25px;
+    animation: floating 2s ease-in-out infinite;
+}
+
+#start-screen h1 {
+    font-size: clamp(38px, 8vw, 72px);
+    line-height: 1.1;
+    color: #c6285c;
+    letter-spacing: 2px;
+    text-shadow: 2px 3px 8px rgba(198, 40, 92, 0.15);
+}
+
+.subtitle {
+    font-size: 20px;
+    margin: 25px 0 35px;
+    color: #714454;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 16px 38px;
+    border-radius: 50px;
+    background: #d9366e;
+    color: white;
+    box-shadow: 0 8px 20px rgba(217, 54, 110, 0.3);
+    transition: 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(217, 54, 110, 0.4);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* ---------------- QUIZ SCREEN ---------------- */
+
+#quiz-screen {
+    flex-direction: column;
+}
+
+.top-bar {
+    width: min(700px, 100%);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-weight: bold;
+    color: #9d3156;
+    font-size: 17px;
+}
+
+.progress-container {
+    width: min(700px, 100%);
+    height: 10px;
+    background: #f6c7d8;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#progress-bar {
+    width: 4%;
+    height: 100%;
+    background: #d9366e;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.quiz-card {
+    width: min(700px, 100%);
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 30px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(120, 45, 75, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.question-emoji {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.quiz-card h2 {
+    font-size: clamp(24px, 5vw, 34px);
+    color: #66283e;
+    margin-bottom: 22px;
+}
+
+
+/* Guess box */
+
+.guess-box {
+    background: #fff0f5;
+    border-left: 5px solid #d9366e;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    color: #8a3655;
+    font-size: 16px;
+    font-style: italic;
+}
+
+
+/* Answer options */
+
+.options {
+    display: grid;
+    gap: 12px;
+}
+
+.option {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #f2c3d3;
+    border-radius: 16px;
+    background: white;
+    color: #542b3c;
+    font-size: 17px;
+    font-weight: 600;
+    transition: 0.25s ease;
+    box-shadow: none;
+}
+
+.option:hover {
+    transform: translateY(-2px);
+    border-color: #d9366e;
+    background: #fff5f8;
+    box-shadow: 0 5px 15px rgba(217, 54, 110, 0.12);
+}
+
+
+/* Correct answer */
+
+.option.correct {
+    background: #d9f7e5;
+    border-color: #39a96b;
+    color: #17653c;
+}
+
+
+/* Wrong answer */
+
+.option.wrong {
+    background: #ffe0e6;
+    border-color: #e0546f;
+    color: #9b243e;
+}
+
+
+/* Result */
+
+.result {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 16px;
+    font-size: 17px;
+    line-height: 1.5;
+    background: #fff4f7;
+}
+
+.result.correct-result {
+    background: #e5faed;
+    color: #17653c;
+}
+
+.result.wrong-result {
+    background: #ffe8ed;
+    color: #9b243e;
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* Next button */
+
+.next-button {
+    margin-top: 20px;
+}
+
+
+/* ---------------- FINAL SCREEN ---------------- */
+
+#final-screen {
+    text-align: center;
+}
+
+.final-card {
+    width: min(650px, 100%);
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 35px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 60px rgba(120, 45, 75, 0.18);
+}
+
+.celebration {
+    font-size: 45px;
+    margin-bottom: 15px;
+    animation: floating 2s ease-in-out infinite;
+}
+
+.final-card h1 {
+    color: #c6285c;
+    font-size: clamp(30px, 7vw, 48px);
+}
+
+.final-subtitle {
+    margin-top: 10px;
+    color: #754456;
+    font-size: 18px;
+}
+
+
+/* Score circle */
+
+.score-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: #ffe0eb;
+    border: 8px solid #d9366e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 28px auto;
+}
+
+#final-score {
+    font-size: 38px;
+    font-weight: bold;
+    color: #c6285c;
+}
+
+.score-circle small {
+    font-size: 20px;
+}
+
+
+/* Score message */
+
+.score-message {
+    font-size: 21px;
+    font-weight: bold;
+    color: #a42e54;
+    margin-bottom: 25px;
+}
+
+
+/* Birthday message */
+
+.birthday-message {
+    background: #fff3f7;
+    border-radius: 20px;
+    padding: 22px;
+    line-height: 1.7;
+}
+
+.love-message {
+    font-size: 17px;
+    color: #6e3549;
+    margin: 12px 0 20px;
+}
+
+.birthday-message h2 {
+    color: #d12e64;
+    line-height: 1.4;
+}
+
+.final-hearts {
+    font-size: 25px;
+    margin-top: 25px;
+    letter-spacing: 5px;
+}
+
+
+/* ---------------- ANIMATIONS ---------------- */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 15px;
+    }
+
+    .quiz-card {
+        padding: 25px 18px;
+        border-radius: 24px;
+    }
+
+    .final-card {
+        padding: 30px 20px;
+        border-radius: 25px;
+    }
+
+    .subtitle {
+        font-size: 17px;
+    }
+
+    .option {
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .question-emoji {
+        font-size: 45px;
+    }
+}

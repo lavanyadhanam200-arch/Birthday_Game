@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Well Do You Know Me? ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- START SCREEN -->
+    <div id="start-screen" class="screen active">
+
+        <div class="hearts">❤️ 💕 ❤️ 💕 ❤️</div>
+
+        <h1>HOW WELL<br>DO YOU KNOW ME?</h1>
+
+        <p class="subtitle">
+            Let's see if you can guess my choices… 👀❤️
+        </p>
+
+        <button onclick="startGame()">
+            START GAME 💗
+        </button>
+
+    </div>
+
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz-screen" class="screen">
+
+        <div class="top-bar">
+            <span id="question-number">Question 1/25</span>
+            <span id="score">❤️ 0</span>
+        </div>
+
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <div class="quiz-card">
+
+            <div id="question-emoji" class="question-emoji">
+                🍫
+            </div>
+
+            <h2 id="question">
+                Which sweet would you pick?
+            </h2>
+
+            <div id="guess-box" class="guess-box">
+                👀 I have a feeling you're choosing Chocolate…
+            </div>
+
+            <div id="options" class="options">
+                <!-- Options will be added by JavaScript -->
+            </div>
+
+            <div id="result" class="result hidden">
+                <!-- Result will appear here -->
+            </div>
+
+            <button id="next-button" class="next-button hidden"
+                    onclick="nextQuestion()">
+                NEXT →
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FINAL SCREEN -->
+    <div id="final-screen" class="screen">
+
+        <div class="final-card">
+
+            <div class="celebration">
+                🎉 🎂 🎉
+            </div>
+
+            <h1>GAME COMPLETE! 🎉</h1>
+
+            <p class="final-subtitle">
+                Let's see how well you know me...
+            </p>
+
+            <div class="score-circle">
+                <span id="final-score">0/25</span>
+                <small>❤️</small>
+            </div>
+
+            <p id="score-message" class="score-message">
+                Amazing! ❤️
+            </p>
+
+            <div class="birthday-message">
+
+                <p>
+                    But honestly...
+                </p>
+
+                <p class="love-message">
+                    “Whether you got all the answers right or not,
+                    I'm happy that you're part of my life.” ❤️
+                </p>
+
+                <h2>
+                    ADVANCE HAPPY BIRTHDAY,<br>
+                     MAMA! 🎂❤️
+                </h2>
+
+            </div>
+
+            <div class="final-hearts">
+                ❤️ 💕 💖 💗 💕 ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
